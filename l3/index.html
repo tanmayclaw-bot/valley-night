@@ -78,7 +78,7 @@
   .dim {
     position: fixed; inset: 0; z-index: 2; pointer-events: none;
     background:
-      linear-gradient(to bottom, rgba(2,9,52,0.34) 0%, rgba(2,9,52,0.12) 26%, rgba(2,9,52,0.55) 78%, rgba(2,9,52,0.78) 100%);
+      linear-gradient(to bottom, rgba(2,9,52,0.42) 0%, rgba(2,9,52,0.52) 40%, rgba(2,9,52,0.66) 72%, rgba(2,9,52,0.8) 100%);
     opacity: 0;
   }
   .content { position: relative; z-index: 3; }
@@ -137,7 +137,8 @@
   }
   blockquote.quote cite::before { content: ''; display: inline-block; width: 26px; height: 1px; background: var(--hair-strong); vertical-align: middle; margin-right: 12px; }
   .scrollcue {
-    display: flex; align-items: center; gap: 10px; margin-top: clamp(30px, 5vh, 52px);
+    display: flex; align-items: center; gap: 10px;
+    text-shadow: 0 1px 14px rgba(2,9,52,0.9); margin-top: clamp(18px, 3vh, 34px);
     font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
   }
   .scrollcue i { display: block; width: 1px; height: 22px; background: linear-gradient(to bottom, var(--hair-strong), transparent); }
@@ -146,6 +147,7 @@
   section.band { padding-top: clamp(56px, 9vh, 110px); padding-bottom: clamp(56px, 9vh, 110px); position: relative; }
   .label {
     display: flex; align-items: baseline; gap: 12px;
+    text-shadow: 0 1px 14px rgba(2,9,52,0.85);
     font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent);
     margin: 0 0 26px;
   }
@@ -180,7 +182,7 @@
     background: linear-gradient(to bottom, transparent, var(--hair-strong) 12%, var(--hair-strong) 88%, transparent);
   }
   .tl-item { display: grid; grid-template-columns: 92px 1fr; gap: 34px; align-items: start; padding: 9px 0; position: relative; }
-  .tl-date { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-align: right; padding-top: 24px; }
+  .tl-date { text-shadow: 0 1px 12px rgba(2,9,52,0.9); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-align: right; padding-top: 24px; padding-right: 16px; }
   .tl-dot {
     position: absolute; left: 92px; top: 30px; width: 7px; height: 7px; border-radius: 50%;
     background: #0a1030; border: 1px solid var(--hair-strong); transform: translate(-3.5px, 0);
