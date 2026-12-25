@@ -73,11 +73,10 @@
 
   // The moon: a painted-in sprite on the artwork's own pixel grid, with a
   // stepped glow rather than a smooth blur, so it reads as light in this sky.
-  var MOON = { x: 700, y: 340, r: 52, glow: 132 };
+  var MOON = { x: 700, y: 318, r: 52, glow: 138 };
   var moonImg = new Image();
   moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAACEUlEQVR4nM3YP27CMBQG8A+oIip5SJGHqlMHhKxOHRDiAByEqQMHYujEcVDVA2Rg6NjBQhkitUKq6IDsOo79bCcU8U35n5+eXxIDcGXpdb3A8mVzNNc3r8tO10w+2QaEkgqMPjgVAgCz5ye9vFrNou4VPKgNxMaYCcHInV2r4guF8u5IxVCQ+XSsl7fvOxLVvyTGXF+v35z3aCjPhbEhdiaTOwAAy3s1g7NC/43hfOjdVwOlVKcrZr//AgBU5bF2z5tYQFeIiaGixy9UnZTGlbJCWVYYj++DkNHoFsBfL0X1UCoGAPKcQcoqqipmgiBqiHwYM9vtB3l91UtRoNR+KcsmKM8ZCbLTB9z906Z5XTd3IV1RT1vjKfNBeM50k/oiBEdRyNq2+fwxCqRSGzKqKhSG86FuXiE4gFNl1HJKdIXO+dY9QcIYxrLGNv0esj92Poj9JLWpgo3JsgH9HvJhdrvPxja7Z1IxdhogaohcfURVyMYyljUwWTaorSd9y8zmDUVhikJCCE5WxYyukJrBqRldW4grPoyqjjknCn46YiBSfje2CcFRlhWm04fg+WZqIFUlNZuLrYqr2RnLsFhMvOe4qgM4prDqFW5/9FIS0y/RoC6o2Mb1YQBPD6kD1eTpUhgg8EPRnO9S1UoZIgoTBNkoG5YKCWGiQD7Y4fBzVkgyyAcLJRai0vkPKxuYCrj6/AI/lrujvzwvWAAAAABJRU5ErkJggg==';
-  var GLOW_RGB = '122,126,205';
-  var GLOW_STEPS = [0.030, 0.045, 0.062, 0.085, 0.115, 0.150];
+  var GLOW_RGB = '132,138,215';
 
   // Everything below is placed in artwork coordinates, the same regions the
   // source scene uses: sky for stars, cabin for the window glow, lake for the
@@ -240,8 +239,10 @@
       for (var gx = g0x; gx <= gR; gx += NX) {
         var dd = Math.sqrt(gx * gx + gy * gy) / gR;
         if (dd > 1) continue;
-        var lv = dd < 0.26 ? 5 : dd < 0.40 ? 4 : dd < 0.55 ? 3 : dd < 0.70 ? 2 : dd < 0.86 ? 1 : 0;
-        ctx.globalAlpha = GLOW_STEPS[lv];
+        // ten stepped rings, each a little dimmer, so the light reads as bands
+        // of glow rather than a smooth blur or a halo sticker
+        var f = 1 - dd;
+        ctx.globalAlpha = 0.20 * f * f * Math.sqrt(f);
         ctx.fillRect(mp.x + gx, mp.y + gy, NX, NY);
       }
     }
