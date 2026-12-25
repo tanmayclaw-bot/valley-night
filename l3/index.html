@@ -291,6 +291,40 @@
   .note.err { color: #ffb4a8; }
   .honeypot { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
 
+  /* the Connect section carries its own backing: the artwork softens and darkens behind it,
+     feathered top and bottom so it reads as the page settling rather than a panel dropped on it */
+  #connect { isolation: isolate; }
+  #connect::before {
+    content: ''; position: absolute; top: -10px; bottom: -10px; left: 50%; width: 100vw; margin-left: -50vw;
+    z-index: -1; pointer-events: none;
+    background: rgba(3, 8, 34, 0.62);
+    -webkit-backdrop-filter: blur(16px) saturate(112%);
+    backdrop-filter: blur(16px) saturate(112%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  }
+
+  /* countdown: hidden until a target date is set, so the page ships without inventing one */
+  .countdown {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px;
+    margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--hair); max-width: 36ch;
+  }
+  .countdown[hidden] { display: none; }
+  .cd-label { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+  .countdown.done .cd-label { color: var(--accent); }
+  .cd-clock { display: inline-flex; align-items: baseline; }
+  .cd-clock[hidden] { display: none; }
+  .cd-clock b {
+    display: inline-block; min-width: 2ch; text-align: center;
+    font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1;
+    letter-spacing: 0; color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  .cd-clock i {
+    font-style: normal; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); margin: 0 12px 0 3px;
+  }
+  .cd-clock i:last-child { margin-right: 0; }
+
   /* footer */
   footer.band { padding-top: 60px; padding-bottom: 70px; }
   .foot { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline; justify-content: space-between;
@@ -341,6 +375,10 @@
           <p style="font-size:15px;line-height:1.7;color:var(--muted);margin:0;max-width:36ch">
             Simple ideas, built to evolve. Conic is a creative &amp; content studio for brands
           </p>
+          <div class="countdown" id="countdown" role="timer" aria-live="off" hidden>
+            <span class="cd-label">Opens in</span>
+            <span class="cd-clock"><b id="cd-d">00</b><i>d</i><b id="cd-h">00</b><i>h</i><b id="cd-m">00</b><i>m</i><b id="cd-s">00</b><i>s</i></span>
+          </div>
         </div>
         <div class="notify-card">
           <form id="notify-form" novalidate>
@@ -793,6 +831,17 @@
 <script>
 (function () {
   'use strict';
+
+  /* ---- COUNTDOWN ---------------------------------------------------------
+     The one thing to set when the date is known: COUNTDOWN_TARGET, an ISO 8601
+     string with its offset, e.g. '2027-01-15T18:00:00+05:30'.
+     While it is null the countdown stays hidden and the section is unchanged,
+     so the page ships without counting down to a date nobody has given.
+     COUNTDOWN_LABEL is the small line before the numbers; COUNTDOWN_DONE is
+     what replaces the numbers once the moment passes.                        */
+  var COUNTDOWN_TARGET = null;
+  var COUNTDOWN_LABEL = 'Opens in';
+  var COUNTDOWN_DONE = 'Now open';
   var dim = document.getElementById('dim');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -917,6 +966,46 @@
       smoothTo(t.y, t.el);
     });
   });
+
+  /* ---- countdown ---- */
+  (function () {
+    var el = document.getElementById('countdown');
+    if (!el) return;
+    var target = COUNTDOWN_TARGET ? new Date(COUNTDOWN_TARGET).getTime() : NaN;
+    if (isNaN(target)) { el.hidden = true; return; }
+    var label = el.querySelector('.cd-label');
+    var clock = el.querySelector('.cd-clock');
+    var dd = document.getElementById('cd-d'), hh = document.getElementById('cd-h');
+    var mm = document.getElementById('cd-m'), ss = document.getElementById('cd-s');
+    var iv = null;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    label.textContent = COUNTDOWN_LABEL;
+    el.hidden = false;
+    function tick() {
+      var left = target - Date.now();
+      if (left <= 0) {
+        if (iv) { clearInterval(iv); iv = null; }
+        clock.hidden = true;
+        el.classList.add('done');
+        label.textContent = COUNTDOWN_DONE;
+        el.setAttribute('aria-label', COUNTDOWN_DONE);
+        return;
+      }
+      var t = Math.floor(left / 1000);
+      var days = Math.floor(t / 86400);
+      var hours = Math.floor((t % 86400) / 3600);
+      var mins = Math.floor((t % 3600) / 60);
+      var secs = t % 60;
+      dd.textContent = pad(days);
+      hh.textContent = pad(hours);
+      mm.textContent = pad(mins);
+      ss.textContent = pad(secs);
+      el.setAttribute('aria-label',
+        COUNTDOWN_LABEL + ' ' + days + ' days ' + hours + ' hours ' + mins + ' minutes');
+    }
+    tick();
+    iv = setInterval(tick, 1000);
+  })();
 
   if (reduce.matches) { dim.style.transition = 'none'; }
 })();
