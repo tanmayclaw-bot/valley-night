@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020934">
+<title>Valley night</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    overflow: hidden;
+    background-color: #020934; /* the artwork's own sky colour, so any edge blends */
+  }
+  /* The artwork layer fills the viewport. It is never stretched and never
+     cropped left or right: it spans the full width at its native aspect and
+     sits on the bottom edge, so the horizon stays put and the cabin stays in
+     frame. Whatever space is left above is the image's own flat night sky. */
+  .art {
+    position: fixed;
+    inset: 0;
+    background-color: #020934;
+    background-image: url("valley-night.webp");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% auto;
+  }
+  /* Phones held upright: a 2:1 landscape painting at full width would be a
+     thin strip, so zoom it the way the source site does on small screens,
+     keeping the cabin side in frame. */
+  @media (max-aspect-ratio: 1/1) {
+    .art {
+      background-size: 145% auto;
+      background-position: 92% bottom;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="art" role="img" aria-label="Pixel-art night landscape: snow-capped mountains, a lake, a cabin with lit windows and fireflies"></div>
+</body>
+</html>
