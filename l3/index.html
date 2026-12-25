@@ -158,19 +158,14 @@
   }
   blockquote.quote cite::before { content: ''; display: inline-block; width: 26px; height: 1px; background: var(--hair-strong); vertical-align: middle; margin-right: 12px; }
   .scrollcue {
-    position: relative; width: max-content;
+    width: max-content; margin-left: auto;
     display: flex; align-items: center; gap: 10px;
-    text-shadow: 0 0 2px rgba(2,9,52,0.95), 0 0 9px rgba(2,9,52,0.9), 0 1px 18px rgba(2,9,52,0.85);
-    margin-top: clamp(18px, 3svh, 34px);
+    text-shadow: 0 1px 14px rgba(2,9,52,0.9); margin-top: clamp(18px, 3svh, 34px);
     font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
   }
-  /* a soft patch of the page's own night haze behind the label: it has no edge
-     of its own, it just deepens the artwork where the words sit */
-  .scrollcue::before {
-    content: ''; position: absolute; z-index: -1; pointer-events: none;
-    left: -84px; right: -56px; top: -40px; bottom: -40px;
-    background: radial-gradient(closest-side, rgba(2,9,52,0.92) 0%, rgba(2,9,52,0.82) 42%, rgba(2,9,52,0.36) 72%, rgba(2,9,52,0) 100%);
-  }
+  /* below the hero column's own breakpoint the cue goes back to bottom-left,
+     where it never sat on a cloud */
+  @media (max-width: 900px) { .scrollcue { margin-left: 0; } }
   .scrollcue i { display: block; width: 1px; height: 22px; background: linear-gradient(to bottom, var(--hair-strong), transparent); }
 
   /* sections */
@@ -302,8 +297,8 @@
           <p>&ldquo;Take a simple idea and take it seriously.&rdquo;</p>
           <cite>Charlie Munger</cite>
         </blockquote>
+        <div class="scrollcue"><i></i>Scroll</div>
       </div>
-      <div class="scrollcue"><i></i>Scroll</div>
     </section>
 
     <section class="band wrap" id="building">
