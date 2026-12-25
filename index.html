@@ -71,6 +71,14 @@
     fly: '#f4ff9c', flyGlow: '244,255,150', win: '255,186,92', ripple: '#b9b4ff'
   };
 
+  // The moon: a painted-in sprite on the artwork's own pixel grid, with a
+  // stepped glow rather than a smooth blur, so it reads as light in this sky.
+  var MOON = { x: 700, y: 340, r: 52, glow: 132 };
+  var moonImg = new Image();
+  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAACEUlEQVR4nM3YP27CMBQG8A+oIip5SJGHqlMHhKxOHRDiAByEqQMHYujEcVDVA2Rg6NjBQhkitUKq6IDsOo79bCcU8U35n5+eXxIDcGXpdb3A8mVzNNc3r8tO10w+2QaEkgqMPjgVAgCz5ye9vFrNou4VPKgNxMaYCcHInV2r4guF8u5IxVCQ+XSsl7fvOxLVvyTGXF+v35z3aCjPhbEhdiaTOwAAy3s1g7NC/43hfOjdVwOlVKcrZr//AgBU5bF2z5tYQFeIiaGixy9UnZTGlbJCWVYYj++DkNHoFsBfL0X1UCoGAPKcQcoqqipmgiBqiHwYM9vtB3l91UtRoNR+KcsmKM8ZCbLTB9z906Z5XTd3IV1RT1vjKfNBeM50k/oiBEdRyNq2+fwxCqRSGzKqKhSG86FuXiE4gFNl1HJKdIXO+dY9QcIYxrLGNv0esj92Poj9JLWpgo3JsgH9HvJhdrvPxja7Z1IxdhogaohcfURVyMYyljUwWTaorSd9y8zmDUVhikJCCE5WxYyukJrBqRldW4grPoyqjjknCn46YiBSfje2CcFRlhWm04fg+WZqIFUlNZuLrYqr2RnLsFhMvOe4qgM4prDqFW5/9FIS0y/RoC6o2Mb1YQBPD6kD1eTpUhgg8EPRnO9S1UoZIgoTBNkoG5YKCWGiQD7Y4fBzVkgyyAcLJRai0vkPKxuYCrj6/AI/lrujvzwvWAAAAABJRU5ErkJggg==';
+  var GLOW_RGB = '122,126,205';
+  var GLOW_STEPS = [0.030, 0.045, 0.062, 0.085, 0.115, 0.150];
+
   // Everything below is placed in artwork coordinates, the same regions the
   // source scene uses: sky for stars, cabin for the window glow, lake for the
   // ripples, the two grassy banks for the fireflies.
@@ -202,15 +210,47 @@
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var l = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
-      ctx.globalAlpha = 0.25 + 0.75 * l * l;
+      // stars near the moon wash out in its light, the way real ones do
+      var mdx = s.x - MOON.x, mdy = s.y - MOON.y;
+      var md = Math.sqrt(mdx * mdx + mdy * mdy);
+      var moonFade = 1;
+      if (md < MOON.glow * 1.08) {
+        moonFade = (md - MOON.r * 0.85) / (MOON.glow * 0.95);
+        moonFade = moonFade < 0 ? 0 : (moonFade > 1 ? 1 : moonFade);
+        if (moonFade <= 0.02) continue;
+      }
+      ctx.globalAlpha = (0.25 + 0.75 * l * l) * moonFade;
       var p = G(s); p.x += o4.x; p.y += o4.y;
       dot(p);
-      if (s.plus && l > 0.55) {
+      if (s.plus && l > 0.55 && moonFade > 0.75) {
         dot({ x: p.x - NX, y: p.y }); dot({ x: p.x + NX, y: p.y });
         dot({ x: p.x, y: p.y - NY }); dot({ x: p.x, y: p.y + NY });
       }
     }
     ctx.globalAlpha = 1;
+
+    // the moon, with its stepped glow
+    var mo3 = off(-3);
+    var mp = G(MOON); mp.x += mo3.x; mp.y += mo3.y;
+    var gR = MOON.glow * sx;
+    ctx.fillStyle = 'rgb(' + GLOW_RGB + ')';
+    ctx.globalCompositeOperation = 'lighter';
+    var g0x = Math.floor(-gR / NX) * NX, g0y = Math.floor(-gR / NY) * NY;
+    for (var gy = g0y; gy <= gR; gy += NY) {
+      for (var gx = g0x; gx <= gR; gx += NX) {
+        var dd = Math.sqrt(gx * gx + gy * gy) / gR;
+        if (dd > 1) continue;
+        var lv = dd < 0.26 ? 5 : dd < 0.40 ? 4 : dd < 0.55 ? 3 : dd < 0.70 ? 2 : dd < 0.86 ? 1 : 0;
+        ctx.globalAlpha = GLOW_STEPS[lv];
+        ctx.fillRect(mp.x + gx, mp.y + gy, NX, NY);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    var mD = Math.max(12, Math.round(MOON.r * 2 * sx));
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(moonImg, Math.round(mp.x - mD / 2), Math.round(mp.y - mD / 2), mD, mD);
+    ctx.imageSmoothingEnabled = true;
 
     // shooting stars
     for (var i = shots.length - 1; i >= 0; i--) {
