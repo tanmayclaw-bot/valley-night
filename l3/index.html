@@ -28,13 +28,12 @@
     position: fixed;
     inset: 0;
     /* LARGE viewport: always at least as tall as the visible area, so the
-       toolbar collapsing or returning never resizes this layer. The
-       bottom fades into the page navy, so the surplus height is invisible. */
+       toolbar collapsing or returning never resizes this layer. */
     height: 100vh;
     height: 100lvh;
     bottom: auto;
-    /* composite-own-layer: keep Chrome from repainting the artwork when the
-       visual viewport changes */
+    /* own compositing layer: a visual-viewport change has nothing to
+       re-rasterise inside it */
     will-change: transform;
     transform: translateZ(0);
     backface-visibility: hidden;
@@ -52,11 +51,17 @@
     .art, .scene {
       background-size: 130% 45vh;
       background-size: 130% 45lvh;
-      background-position: 92% bottom;
-      /* fades in at the mountain line and out into the page navy at the bottom
-         edge, so the artwork meets the page colour instead of a hard line */
-      -webkit-mask-image: linear-gradient(to top, transparent 0, #000 56px, #000 31%, transparent 46%);
-      mask-image: linear-gradient(to top, transparent 0, #000 56px, #000 31%, transparent 46%);
+      /* band-pinned-to-svh: the artwork's BOTTOM edge sits on the small-viewport
+         bottom, so with the toolbar showing (how the page opens) the composition
+         is complete and flush - nothing is cut off at the bottom. The surplus
+         height of the layer when the toolbar hides is page navy below the fade,
+         not a crop. svh and lvh are both constants, so nothing here reacts to
+         the toolbar. */
+      background-position: 92% calc(100svh - 45lvh);
+      /* the fade follows the artwork: it dissolves into the page navy at the
+         band's bottom edge, and again above its mountain line */
+      -webkit-mask-image: linear-gradient(to top, transparent calc(100lvh - 100svh), #000 calc(100lvh - 100svh + 56px), #000 calc(100lvh - 100svh + 45lvh - 118px), transparent calc(100lvh - 100svh + 45lvh + 8px));
+      mask-image: linear-gradient(to top, transparent calc(100lvh - 100svh), #000 calc(100lvh - 100svh + 56px), #000 calc(100lvh - 100svh + 45lvh - 118px), transparent calc(100lvh - 100svh + 45lvh + 8px));
     }
   }
   /* The live layer: stars, fireflies, lake glints, chimney smoke, birds, ripples
@@ -66,6 +71,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    height: 100vh;
     height: 100lvh;
     bottom: auto;
     pointer-events: none;
@@ -94,7 +100,6 @@
   }
   .dim {
     position: fixed; inset: 0; z-index: 2; pointer-events: none;
-    height: 100vh; height: 100svh; bottom: auto;
     height: 100vh; height: 100lvh; bottom: auto;
     background:
       linear-gradient(to bottom, rgba(2,9,52,0.44) 0%, rgba(2,9,52,0.60) 40%, rgba(2,9,52,0.80) 72%, rgba(2,9,52,0.90) 100%);
@@ -147,8 +152,6 @@
   /* hero */
   .hero {
     position: relative;
-    /* first screen is always a full screen, so the section below never peeks
-       through under a hidden toolbar */
     min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; justify-content: flex-start;
     padding-top: clamp(84px, 19svh, 192px); padding-bottom: 8svh;
   }
@@ -819,8 +822,6 @@
   }
 
   function onResize() {
-    /* width only: a toolbar collapse changes the height and must never
-       re-layout, re-seed or re-render the scene */
     var b = art.getBoundingClientRect();
     if (Math.abs(b.width - lastW) < 2) return;
     layout(); if (reduced.matches) draw(0);
