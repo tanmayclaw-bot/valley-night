@@ -241,17 +241,19 @@
     // the moon's light: short, tight rings of colour, not a wash. each band
     // is its own colour step so the glow reads as rings hugging the disc.
     var RINGS = [
-      { r: 66.5, w: 5.0, c: '212,220,255', a: 0.40 },
-      { r: 72.5, w: 5.0, c: '162,178,255', a: 0.30 },
-      { r: 78.5, w: 5.0, c: '118,140,250', a: 0.20 },
-      { r: 84.5, w: 4.0, c: '84,106,226', a: 0.11 }
+      { r: 66.5, w: 5.0, c: '226,214,255', a: 0.42 },
+      { r: 72.5, w: 5.0, c: '172,150,255', a: 0.32 },
+      { r: 78.5, w: 5.0, c: '122,112,242', a: 0.22 },
+      { r: 84.5, w: 4.0, c: '74,78,204', a: 0.12 }
     ];
     ctx.globalCompositeOperation = 'lighter';
     for (var ri = 0; ri < RINGS.length; ri++) {
       var rg = RINGS[ri];
       ctx.beginPath();
-      ctx.arc(bx, by, rg.r * sx, 0, Math.PI * 2);
-      ctx.lineWidth = rg.w * sx;
+      // an ellipse, so the rings hug the disc even where the artwork is
+      // stretched tall on a phone
+      ctx.ellipse(bx, by, rg.r * sx, rg.r * sy, 0, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.6, rg.w * (sx + sy) / 2);
       ctx.strokeStyle = 'rgba(' + rg.c + ',' + rg.a + ')';
       ctx.stroke();
     }
