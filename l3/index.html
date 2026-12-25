@@ -118,6 +118,13 @@
     min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start;
     padding-top: clamp(88px, 21vh, 208px); padding-bottom: 8vh;
   }
+  .hero::before {
+    content: ''; position: absolute; left: 0; top: 0; pointer-events: none;
+    width: min(780px, 68%); height: min(640px, 78%);
+    background: radial-gradient(68% 62% at 14% 38%,
+      rgba(2,9,52,0.64) 0%, rgba(2,9,52,0.40) 48%, rgba(2,9,52,0.12) 68%, rgba(2,9,52,0) 80%);
+  }
+  .hero > * { position: relative; }
   .kicker {
     font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase;
     color: var(--muted); margin: 0 0 22px;
