@@ -24,6 +24,15 @@
     background-position: center bottom;
     background-size: 100% auto;
   }
+  /* Phones held upright: the artwork is 2:1, so at full width it would only be a
+     thin strip. Match the source: keep the whole scene across the full width and
+     stretch the height just enough for the band to fill the bottom of the screen. */
+  @media (max-aspect-ratio: 1/1) {
+    .art {
+      background-size: 100% 45vh;
+      background-position: center bottom;
+    }
+  }
 </style>
 </head>
 <body>
