@@ -325,6 +325,19 @@
   }
   .cd-clock i:last-child { margin-right: 0; }
 
+  /* the footer carries the same backing, feathered at the top and running to the page's end,
+     so the last line of text is not sitting on raw artwork either */
+  footer.band { isolation: isolate; }
+  footer.band::before {
+    content: ''; position: absolute; top: -10px; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
+    z-index: -1; pointer-events: none;
+    background: rgba(3, 8, 34, 0.62);
+    -webkit-backdrop-filter: blur(16px) saturate(112%);
+    backdrop-filter: blur(16px) saturate(112%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 100%);
+  }
+
   /* footer */
   footer.band { padding-top: 60px; padding-bottom: 70px; }
   .foot { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline; justify-content: space-between;
