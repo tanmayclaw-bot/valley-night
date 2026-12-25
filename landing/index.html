@@ -108,8 +108,8 @@
   /* hero */
   .hero {
     position: relative;
-    min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
-    padding-top: 12vh; padding-bottom: 8vh;
+    min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start;
+    padding-top: clamp(88px, 21vh, 208px); padding-bottom: 8vh;
   }
   .kicker {
     font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase;
@@ -120,7 +120,7 @@
   blockquote.quote { margin: 0; }
   blockquote.quote p {
     font-family: var(--serif); font-weight: 400;
-    font-size: clamp(31px, 3.5vw, 50px); line-height: 1.08; letter-spacing: -0.01em;
+    font-size: clamp(30px, 3.15vw, 46px); line-height: 1.1; letter-spacing: -0.01em;
     margin: 0 0 20px; text-wrap: balance;
     text-shadow: 0 2px 30px rgba(2,9,52,0.55);
   }
@@ -130,11 +130,10 @@
   }
   blockquote.quote cite::before { content: ''; display: inline-block; width: 26px; height: 1px; background: var(--hair-strong); vertical-align: middle; margin-right: 12px; }
   .scrollcue {
-    position: absolute; left: 0; bottom: clamp(18px, 4vh, 40px);
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; gap: 10px; margin-top: clamp(30px, 5vh, 52px);
     font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
   }
-  .scrollcue i { display: block; width: 1px; height: 26px; background: linear-gradient(to bottom, var(--hair-strong), transparent); }
+  .scrollcue i { display: block; width: 1px; height: 22px; background: linear-gradient(to bottom, var(--hair-strong), transparent); }
 
   /* sections */
   section.band { padding-top: clamp(56px, 9vh, 110px); padding-bottom: clamp(56px, 9vh, 110px); position: relative; }
