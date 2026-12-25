@@ -118,11 +118,8 @@
     background: none;
   }
   .topbar::before {
-    content: ''; position: absolute; inset: 0 0 -20px 0; z-index: -1; pointer-events: none;
-    /* solid for the header's full height, then fading out 20px below it: content
-       passing under the bar is not legible at all, and the fade lands where the
-       content is no longer under the bar, so there is no hard edge */
-    background: linear-gradient(to bottom, rgba(2,9,52,1) 0%, rgba(2,9,52,1) 80%, rgba(2,9,52,0.72) 91%, rgba(2,9,52,0) 100%);
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(2,9,52,0.99) 0%, rgba(2,9,52,0.985) 58%, rgba(2,9,52,0.72) 84%, rgba(2,9,52,0) 100%);
     opacity: 0; transition: opacity .35s ease;
   }
   .topbar.scrolled::before { opacity: 1; }
