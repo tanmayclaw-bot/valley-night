@@ -27,6 +27,9 @@
   .art {
     position: fixed;
     inset: 0;
+    height: 100vh;
+    height: 100lvh; /* large viewport: the URL bar collapsing does not resize or move it */
+    bottom: auto;
     background-color: #020934;
     background-image: url("valley-night.webp");
     background-repeat: no-repeat;
@@ -40,6 +43,7 @@
   @media (max-aspect-ratio: 1/1) {
     .art, .scene {
       background-size: 130% 45vh;
+      background-size: 130% 45lvh;
       background-position: 92% bottom;
       -webkit-mask-image: linear-gradient(to top, #000 0, #000 31%, transparent 46%);
       mask-image: linear-gradient(to top, #000 0, #000 31%, transparent 46%);
@@ -52,6 +56,8 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    height: 100lvh;
+    bottom: auto;
     pointer-events: none;
   }
   /* ============ conic landing layer ============ */
@@ -107,7 +113,7 @@
   }
   .mark-glyph {
     height: 0.60em; width: auto; display: block; flex: none;
-    margin-right: 0.28em; transform: translateY(-0.012em);
+    margin-right: 0.28em; transform: translateY(0.0833em);
     overflow: visible;
   }
   .mark-glyph path {
@@ -129,7 +135,7 @@
   .hero {
     position: relative;
     min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start;
-    padding-top: clamp(88px, 21vh, 208px); padding-bottom: 8vh;
+    padding-top: clamp(84px, 19vh, 192px); padding-bottom: 8vh;
   }
   .kicker {
     font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase;
@@ -498,8 +504,10 @@
     return { x: f(px, w - iw), y: f(py, h - ih), w: iw, h: ih };
   }
 
+  var lastW = 0, lastH = 0;
   function layout() {
     var box = art.getBoundingClientRect();
+    lastW = box.width; lastH = box.height;
     W = box.width; H = box.height;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr);
@@ -762,7 +770,9 @@
     if (reduced.matches) return;
     var p = pointOf(e);
     at = p;
-    aim = { x: (p.x / W - 0.5) * 2, y: (p.y / H - 0.5) * 2 };
+    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+      aim = { x: (p.x / W - 0.5) * 2, y: (p.y / H - 0.5) * 2 };
+    }
     var ip = q(p);
     if (inRect(ip, LAKE) && t - lastRipple > 0.14) {
       lastRipple = t;
@@ -774,7 +784,9 @@
     if (reduced.matches) return;
     var p = pointOf(e);
     at = p;
-    aim = { x: (p.x / W - 0.5) * 2, y: (p.y / H - 0.5) * 2 };
+    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+      aim = { x: (p.x / W - 0.5) * 2, y: (p.y / H - 0.5) * 2 };
+    }
     var ip = q(p);
     if (inRect(ip, LAKE)) {
       ripples.push({ born: t, at: K(p), big: true });
@@ -792,7 +804,12 @@
     if (!reduced.matches) start(); else draw(0);
   }
 
-  window.addEventListener('resize', function () { layout(); if (reduced.matches) draw(0); });
+  function onResize() {
+    var b = art.getBoundingClientRect();
+    if (Math.abs(b.width - lastW) < 2 && Math.abs(b.height - lastH) < 140) return;
+    layout(); if (reduced.matches) draw(0);
+  }
+  window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', function () { layout(); if (reduced.matches) draw(0); });
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('pointerdown', onDown, { passive: true });
@@ -815,8 +832,10 @@
   var dim = document.getElementById('dim');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  var vhRef = 0;
   function onScroll() {
-    var vh = window.innerHeight || 800;
+    if (!vhRef) vhRef = window.innerHeight || 800;
+    var vh = vhRef;
     var k = Math.min(1, Math.max(0, (window.pageYOffset || document.documentElement.scrollTop) / (vh * 0.85)));
     dim.style.opacity = (k * 0.92).toFixed(3);
   }
@@ -827,7 +846,11 @@
   window.addEventListener('scroll', onScrollBar, { passive: true });
   onScrollBar();
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  var vhRefW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (Math.abs(window.innerWidth - vhRefW) > 2) { vhRefW = window.innerWidth; vhRef = window.innerHeight || 800; }
+    onScroll();
+  });
   onScroll();
 
   var form = document.getElementById('notify-form');
