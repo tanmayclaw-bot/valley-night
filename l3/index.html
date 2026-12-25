@@ -110,7 +110,13 @@
     color: var(--muted); text-decoration: none; transition: color .25s;
   }
   .topnav a:hover { color: var(--ink); }
-  @media (max-width: 640px) { .topnav { display: none; } }
+  @media (max-width: 640px) {
+    .topnav { display: none; }
+    .topbar { padding-bottom: 30px; }
+    .topbar::before {
+      background: linear-gradient(to bottom, rgba(2,9,52,0.97) 0%, rgba(2,9,52,0.90) 58%, rgba(2,9,52,0) 100%);
+    }
+  }
 
   /* hero */
   .hero {
