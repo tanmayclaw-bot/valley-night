@@ -78,7 +78,7 @@
   .dim {
     position: fixed; inset: 0; z-index: 2; pointer-events: none;
     background:
-      linear-gradient(to bottom, rgba(2,9,52,0.42) 0%, rgba(2,9,52,0.52) 40%, rgba(2,9,52,0.66) 72%, rgba(2,9,52,0.8) 100%);
+      linear-gradient(to bottom, rgba(2,9,52,0.44) 0%, rgba(2,9,52,0.60) 40%, rgba(2,9,52,0.80) 72%, rgba(2,9,52,0.90) 100%);
     opacity: 0;
   }
   .content { position: relative; z-index: 3; }
@@ -88,13 +88,13 @@
   .topbar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
     display: flex; align-items: center; justify-content: space-between;
-    padding: clamp(14px, 2.2vw, 24px) clamp(20px, 5.4vw, 64px);
+    padding: clamp(14px, 2.2vw, 24px) clamp(20px, 5.4vw, 64px) clamp(28px, 3.6vw, 38px);
     pointer-events: none;
     background: none;
   }
   .topbar::before {
     content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(2,9,52,0.94), rgba(2,9,52,0.72) 55%, rgba(2,9,52,0));
+    background: linear-gradient(to bottom, rgba(2,9,52,0.97) 0%, rgba(2,9,52,0.95) 55%, rgba(2,9,52,0.62) 82%, rgba(2,9,52,0) 100%);
     opacity: 0; transition: opacity .35s ease;
   }
   .topbar.scrolled::before { opacity: 1; }
@@ -110,13 +110,7 @@
     color: var(--muted); text-decoration: none; transition: color .25s;
   }
   .topnav a:hover { color: var(--ink); }
-  @media (max-width: 640px) {
-    .topnav { display: none; }
-    .topbar { padding-bottom: 30px; }
-    .topbar::before {
-      background: linear-gradient(to bottom, rgba(2,9,52,0.97) 0%, rgba(2,9,52,0.90) 58%, rgba(2,9,52,0) 100%);
-    }
-  }
+  @media (max-width: 640px) { .topnav { display: none; } }
 
   /* hero */
   .hero {
