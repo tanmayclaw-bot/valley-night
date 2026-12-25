@@ -103,7 +103,21 @@
     color: var(--ink); text-decoration: none; letter-spacing: -0.015em;
     pointer-events: auto;
     text-shadow: 0 2px 24px rgba(2,9,52,0.6);
+    display: inline-flex; align-items: center;
   }
+  .mark-glyph {
+    height: 0.56em; width: auto; display: block; flex: none;
+    margin-right: 0.30em; transform: translateY(-0.015em);
+    overflow: visible;
+  }
+  .mark-glyph path {
+    fill: none; stroke: currentColor; stroke-width: 54;
+    stroke-linejoin: miter; stroke-miterlimit: 4;
+  }
+  @media (max-width: 640px) {
+    .mark-glyph { height: 0.62em; margin-right: 0.26em; stroke-width: 54; }
+  }
+  footer .mark-glyph, .mark .mark-glyph { height: 0.56em; }
   .topnav { display: flex; gap: clamp(14px, 2.4vw, 30px); pointer-events: auto; }
   .topnav a {
     font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
@@ -257,7 +271,7 @@
   <div class="dim" id="dim"></div>
 
   <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="conic">conic</a>
+    <a class="wordmark" href="#top" aria-label="conic"><svg class="mark-glyph" viewBox="0 0 424 732" aria-hidden="true" focusable="false"><path d="M421 1 Q207.8 187 0 360 Q212.2 546 419 731 Q332.5 546 241 370 Q332.2 187 421 1 Z"/></svg><span class="wm-txt">conic</span></a>
     <nav class="topnav" aria-label="Sections">
       <a href="#building">Building</a>
       <a href="#timeline">Timeline</a>
@@ -373,7 +387,7 @@
 
     <footer class="band wrap">
       <div class="foot">
-        <span class="mark">conic</span>
+        <span class="mark"><svg class="mark-glyph" viewBox="0 0 424 732" aria-hidden="true" focusable="false"><path d="M421 1 Q207.8 187 0 360 Q212.2 546 419 731 Q332.5 546 241 370 Q332.2 187 421 1 Z"/></svg><span class="wm-txt">conic</span></span>
         <span>A Momentum For Change venture &middot; &copy; 2026</span>
         <span>Artwork: Valley Night, by <a href="https://www.freeai.com/" target="_blank" rel="noopener">FreeAI</a></span>
       </div>
