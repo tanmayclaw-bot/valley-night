@@ -74,10 +74,10 @@
   // The moon: a painted-in sprite on the artwork's own pixel grid, with a
   // stepped glow rather than a smooth blur, so it reads as light in this sky.
   var MOON = { x: 702, y: 318, r: 60, glow: 132, cells: 20 };
-  var GLOW_RINGS = [0.30, 0.18, 0.10, 0.05];  // discrete steps, three cells each
-  var RING_CELLS = 3;
+  var GLOW_RINGS = [0.32, 0.21, 0.135, 0.085, 0.05, 0.025];  // discrete steps, two cells each
+  var RING_CELLS = 2;
   var moonImg = new Image();
-  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAoUlEQVR42r3SsQ5AMBCAYU9lMBo8jyfwFOJ5DAYxWA0Sg00kHQ0GlTY5ieuV6jUu+UdfTnNR9NfESS5xaVZcsSCMQVXZyqBYUy+6oJgV9cHGYbsKiqluW3IxlVgPGvTFSJCDOYEU1ndChzEDfDsNDM7T/g2kMEhhEAlSb2fD8FaQcYsc7LYdBn1+1dgO5ulE1IcUaMVgKND53d5gG/gJ4s4JHDMsbdi5okMAAAAASUVORK5CYII=';
+  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAoUlEQVR42r3SsQ5AMBCAYc9iMBo8jUfwQOJ5DAYxWA0Sg00kHQ0GlTY5ieuV6jUu+UdfTnNR9NfESS5xaVZcsSCMQVXZyqBYUy+6oJgV9cHGYbsKiqluW3IxlVgPGvTFSJCDOYEU1ndChzEDfDsNDM7T/g2kMEhhEAlSb2fD8FaQcYsc7LYdBn1+1dgO5ulE1IcUaMVgKND53d5gG/gJ4s4JDDMRL2ScTxwAAAAASUVORK5CYII=';
   var GLOW_RGB = '132,138,215';
 
   // Everything below is placed in artwork coordinates, the same regions the
