@@ -73,9 +73,9 @@
 
   // The moon: a painted-in sprite on the artwork's own pixel grid, with a
   // stepped glow rather than a smooth blur, so it reads as light in this sky.
-  var MOON = { x: 700, y: 318, r: 52, glow: 150 };
+  var MOON = { x: 702, y: 318, r: 60, glow: 150, cells: 20 };
   var moonImg = new Image();
-  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAABTElEQVR42u3YsQrCMBAGYN//JcSHcPAJHBwcHZwcBAcHQXASKikcHMfd5b9LUhwa+AdtbT8vadJ2s1nbgLbbnicki0MO+9uc0/E5hz5ThsEkggC1SFx3jDzh9fKBwmFdMBmEB/sLDIW6sglTO8nj/jXTjIpgPEQNVo4NDXR5JaEQFM5BJc3ViXQNgnKrxKvTE2Oh3CrVqhMduMgfcqvEQREMCrJ+54Ks7qqBSt6vCdpPxuw2C4RAZLTvUyC0Ony7BrLidVsaZG0bAipdhswfGjRbpeoYyoC8Ew8FcZQH8qqngdSFFgXxxRMdJ3xfDWQuH3QDhVz2kYFrzVPmgPaqFJmDohMn3UW6K76cHDOTYpfq9KqSNmNb4xC+a4xUCUGlq9OCQpPCjEI1YSSKYFlIF4xceKOwpmexDIyirXX8+X6RtyDeS4cuz/FrM9oPWjKyhzU67q4AAAAASUVORK5CYII=';
+  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAoUlEQVR42t3UPQqAMAwF4B7ewaOIpxAHj9DBEwg9gJMoT6ikbdI2FRwMvEXSj/4Ejfmqun46kXGwSfBdDS2zu7PanU0VTDEJokGfiOYwtx1JimiM+SMjHEhh9GQxDehR3KkIokkD+v4HhF66s2awZiG3c6z9KUhREcQrc6DmpYOxQfmxaQGD3XGzGKOqoebQ2tnLYqWdNmG00Cz9E1XQ27oAFXzimzNRUjEAAAAASUVORK5CYII=';
   var GLOW_RGB = '132,138,215';
 
   // Everything below is placed in artwork coordinates, the same regions the
@@ -228,29 +228,30 @@
     }
     ctx.globalAlpha = 1;
 
-    // the moon, with its stepped glow
+    // the moon: a painted sprite on the artwork's own 6 px grid, with a glow
+    // stepped in whole artwork cells, so the light reads as part of this sky
+    // instead of a halo stuck on top of it
     var mo3 = off(-3);
     var mp = G(MOON); mp.x += mo3.x; mp.y += mo3.y;
-    var gR = MOON.glow * sx;
+    var bx = Math.round(mp.x), by = Math.round(mp.y);
+    var half = MOON.cells / 2;
+    var rCell = MOON.r / 6, gCell = MOON.glow / 6;
+    var gc = Math.ceil(gCell) + 1;
     ctx.fillStyle = 'rgb(' + GLOW_RGB + ')';
     ctx.globalCompositeOperation = 'lighter';
-    var g0x = Math.floor(-gR / NX) * NX, g0y = Math.floor(-gR / NY) * NY;
-    for (var gy = g0y; gy <= gR; gy += NY) {
-      for (var gx = g0x; gx <= gR; gx += NX) {
-        var dd = Math.sqrt(gx * gx + gy * gy) / gR;
-        if (dd > 1) continue;
-        // ten stepped rings, each a little dimmer, so the light reads as bands
-        // of glow rather than a smooth blur or a halo sticker
-        var f = 1 - dd;
+    for (var ky = -gc; ky < gc; ky++) {
+      for (var kx = -gc; kx < gc; kx++) {
+        var dc = Math.sqrt((kx + 0.5) * (kx + 0.5) + (ky + 0.5) * (ky + 0.5));
+        if (dc > gCell || dc < rCell) continue;
+        var f = 1 - (dc - rCell) / (gCell - rCell);
         ctx.globalAlpha = 0.26 * f * f * Math.sqrt(f);
-        ctx.fillRect(mp.x + gx, mp.y + gy, NX, NY);
+        ctx.fillRect(bx + kx * NX, by + ky * NY, NX, NY);
       }
     }
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    var mD = Math.max(12, Math.round(MOON.r * 2 * sx));
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(moonImg, Math.round(mp.x - mD / 2), Math.round(mp.y - mD / 2), mD, mD);
+    ctx.drawImage(moonImg, bx - half * NX, by - half * NY, MOON.cells * NX, MOON.cells * NY);
     ctx.imageSmoothingEnabled = true;
 
     // shooting stars
