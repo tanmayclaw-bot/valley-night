@@ -75,8 +75,12 @@
   // stepped glow rather than a smooth blur, so it reads as light in this sky.
   var MOON = { x: 702, y: 340, r: 63, glow: 132, cells: 21 };
       var moonImg = new Image();
-  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAADL0lEQVR4nIWU324bRRTGf2fWAaVeO05FexE7vUgb7qsSpWkKbwAPADfwAoUWIaGKQNOK56ClEvAE3FUEEEEoUsMfcUFiR6heO6mjIrvr9IJ45+Ni7bWdhPaTRtqZ3fPbb845M/AcXbl8U9WaVK15VauDIS0vfabnxdlJi8uLt/TFV58CHgegAOhzzOMJEJ733r7N+i+rxxhjC1eXVnT3/u0xQApkZC0B5RAeM49XwKsX3Bgnm1xZWNWX39wEPGgi+6Db7QJuCCXAe49zIHmKxRBvCfNzE3YMWt15JvzkSHCqRqPB1NR0Ng8Lk4DRjZ+l/iXCYh4M5udSxw7gjcVbx4BRVAcT5XJlPGEyEIRhPnVlhglMntcvrypzWqtJojeSP+h2D5BEsVggjg8AaLfbmFnmcHa2zObmH5w/P0ehkEcO5ufM3NWlFXk/KIgBRhx3CcM8hcIQGIanANjff4JkmBmSMBM7tb/BPKaE5cWPZVs7/8r5XLaVOD7IAgbK5/M0mxHg2G/9A8CZs6eRPJVKmV83/+TC/DnCsAgGzsllwU+fdtna2hoDFgqTNJtNwGVbH+R+dnYGOQNzCDClHZERB1u5dOkinU5nWBgj+0mr1QJLOHP2FcwAM357+Hv63l5CwSEfvv8A2671ZEobodtN26TTaTM1VRpxmyeKIswCEoGRcK5SIbEehuPGtQd4EwEGBjn6W4rqDUql6czewK0kJFEul4njA5zrcSosIoMb174H9zIEjr3mWtqg3g1ayksyoqhBqVSk04kBqFRmRqqfJ44P2K494ut7e3j1wDzNvZ8B3x+wsfG5pfdF/xybGYVCnlbrCYajXm8M+zZuYy7h/t1HJNZj9/GP7O7+lMFSmy574t137iBBeWYGAc7gcatFqTSdhfxVbbG68hCH2G2uI0DmGdXGxh3r1zZVdVsyE/UoolQ6nRUokcfM8dH1NbwlNBs/YO4QlOOojkEBqlUvzGDQp2Zc/+BbsAly1iOK1sENetidCDwGBXjrzTU5wGOYeZCo731HgPr5C46GjAFPhA702sInfb8B2CEuu2OHeTwKeyF0VAsLK9m5/T/QqP4DygaRjDXJrhYAAAAASUVORK5CYII=';
+  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAADGElEQVR4nH2UTWsbVxSGn3PlBOyZkeXQZOGRs5BkQ5fBFMex6Q9pV/kXJZA2CfR3tLRQ+ksK3dRpSxeWR6agj1KZpFJm5EDiuW8XI4002MmBu7h37nnmPR/3wEfs0cMnSnpS0vNKksWSjg6/0cf87KbDo4Nn+u6nrwGPA1ANmHPM46khPI+/eMEvvz6/xqgcHB8+1fc/vqgACiArZzloDeEx83jV2Ou4CqfcPPrsuX74+QngQbfKC1mWAW4JpYb3HudA8tTrId5ydlu37Bo0Ob8Ufn3FubDhcMjm5la5D6N1wMjSy0K/RFgPwGC3VSh2AJ8fPLsGHAz6YCKOm9WEyUAQhkGhygwTmDzHD4sCGkCvJ4mrlfxBls2QRL0ekaYzACaTCWZWKtzZiTk5+ZN2u0UUBcjBbsvMHR8+lfeLghhgpGlGGAZE0RIYhhsAXFy8QjLMDEmYifPe32AeU87RwVey7vk7Ob9WhpKms9JhYUEQMBoNAMfF+DUAd+/dQfI0mzEvT/6is3ufMKyDgXNypfObNxndbrcCjKJ1RqMR4MrQF7nf2dlGzsAcAkxFR5TERSj7+w+YTqfLwhjlT8bjMVjO3XufYAaY8ftvfxTf7TaqvcdM2FnvSqaiEbKsaJPpdMLmZmNFbcBgMMCsRi4wcu43m+R2heFIp5dEUTAX4VljHtKgP6TR2CrlLdRKQhJxHJOmM5y7YiOsI4PL9N28Q8IyGm8et9uqmWE0m00mkwngS4XN5jaNRmOey2Kdnv2DySEvvM8Jw4BFCSSx17ptxbyYv2MzI4oCxuNXGI5+f7js23SCuZz9B5+SpilZNiOKwnnRBJbjXFEiB/D4y2+RIN7eRoAz+Hc8ptHYKnWfJmNQDQmiesBk8pqKaY12u8jl8u2fSWaiPxjQaNwpC5TLY+aYzR/BdPofcRxXgRi4t3RaG1UoQJJ4YUaZJDOy9C2QL53xhGG4wnsPODrtG6bUwrqJl7McyWE4sNWZML9uOZSPxuh0rMK5cfIDnPZyGQ5HFYDl8zw79truRv8PQlctSbwWtzsfAK3a/yLvfvFp1VhQAAAAAElFTkSuQmCC';
   var GLOW_RGB = '190,198,255';
+  // a small cloud of our own, built from the painting's own cloud texture and
+  // tones, that drifts in front of the moon
+  var cloudImg = new Image();
+  cloudImg.src = 'data:image/png;base64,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';
 
   // Everything below is placed in artwork coordinates, the same regions the
   // source scene uses: sky for stars, cabin for the window glow, lake for the
@@ -234,24 +238,34 @@
     var mp = G(MOON); mp.x += mo3.x; mp.y += mo3.y;
     var bx = Math.round(mp.x), by = Math.round(mp.y);
     var half = MOON.cells / 2;
-    // the moon's light: the same soft additive falloff the fireflies use,
-    // in moonlight rather than lamplight, so it blooms instead of banding
-    var gr = (MOON.glow / 6) * NX;
-    var mg = ctx.createRadialGradient(bx, by, (MOON.r / 6) * NX * 0.55, bx, by, gr);
-    mg.addColorStop(0, 'rgba(' + GLOW_RGB + ',0.48)');
-    mg.addColorStop(0.25, 'rgba(' + GLOW_RGB + ',0.34)');
-    mg.addColorStop(0.48, 'rgba(' + GLOW_RGB + ',0.26)');
-    mg.addColorStop(0.68, 'rgba(' + GLOW_RGB + ',0.12)');
-    mg.addColorStop(0.84, 'rgba(' + GLOW_RGB + ',0.045)');
-    mg.addColorStop(0.94, 'rgba(' + GLOW_RGB + ',0.014)');
-    mg.addColorStop(1, 'rgba(' + GLOW_RGB + ',0)');
+    // the moon's light: short, tight rings of colour, not a wash. each band
+    // is its own colour step so the glow reads as rings hugging the disc.
+    var RINGS = [
+      { r: 66.5, w: 5.0, c: '212,220,255', a: 0.40 },
+      { r: 72.5, w: 5.0, c: '162,178,255', a: 0.30 },
+      { r: 78.5, w: 5.0, c: '118,140,250', a: 0.20 },
+      { r: 84.5, w: 4.0, c: '84,106,226', a: 0.11 }
+    ];
     ctx.globalCompositeOperation = 'lighter';
-    ctx.fillStyle = mg;
-    ctx.fillRect(bx - gr, by - gr, 2 * gr, 2 * gr);
+    for (var ri = 0; ri < RINGS.length; ri++) {
+      var rg = RINGS[ri];
+      ctx.beginPath();
+      ctx.arc(bx, by, rg.r * sx, 0, Math.PI * 2);
+      ctx.lineWidth = rg.w * sx;
+      ctx.strokeStyle = 'rgba(' + rg.c + ',' + rg.a + ')';
+      ctx.stroke();
+    }
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(moonImg, bx - half * NX, by - half * NY, MOON.cells * NX, MOON.cells * NY);
+    // the cloud, in front of the disc, drifting across it rather than pinned on
+    var cdx = Math.sin(t * 0.21) * 26;
+    var cdy = Math.sin(t * 0.13 + 1.1) * 1.6;
+    var cs = 1.08;
+    var cw = (cloudImg.width / 6) * NX * cs, ch = (cloudImg.height / 6) * NY * cs;
+    var ccx = bx + (-8 + cdx) * sx, ccy = by + (24 + cdy) * sy;
+    ctx.drawImage(cloudImg, Math.round(ccx - cw / 2), Math.round(ccy - ch / 2), Math.round(cw), Math.round(ch));
     ctx.imageSmoothingEnabled = true;
 
     // shooting stars
