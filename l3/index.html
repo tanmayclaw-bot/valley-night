@@ -249,6 +249,8 @@
   /* notify */
   .notify-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
   @media (max-width: 820px) { .notify-grid { grid-template-columns: 1fr; } }
+  .shapes { display: flex; align-items: center; gap: clamp(6px, 2.2vw, 12px); margin: 0 0 22px; color: rgba(242, 241, 255, 0.55); }
+  .shapes svg { display: block; width: clamp(20px, 7vw, 28px); height: auto; }
   .notify-card {
     background: rgba(7, 12, 40, 0.76); border: 1px solid var(--hair-strong); border-radius: 20px;
     padding: clamp(22px, 3vw, 34px);
@@ -321,7 +323,15 @@
       <p class="label">01 <span>&mdash; Notify</span></p>
       <div class="notify-grid">
         <div>
-          <h2 class="lede" style="margin-bottom:18px">Be the first to know.</h2>
+          <h2 class="lede" style="margin-bottom:18px">Helping brands thrive in change</h2>
+          <div class="shapes" role="img" aria-label="A triangle, square, pentagon, hexagon, heptagon and octagon in a row, each adding one side">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12.0 2.6 20.14 16.7 3.86 16.7" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="18.65 5.35 18.65 18.65 5.35 18.65 5.35 5.35" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12.0 2.6 20.94 9.1 17.53 19.6 6.47 19.6 3.06 9.1" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="16.7 3.86 21.4 12.0 16.7 20.14 7.3 20.14 2.6 12.0 7.3 3.86" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12.0 2.6 19.35 6.14 21.16 14.09 16.08 20.47 7.92 20.47 2.84 14.09 4.65 6.14" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="15.6 3.32 20.68 8.4 20.68 15.6 15.6 20.68 8.4 20.68 3.32 15.6 3.32 8.4 8.4 3.32" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+          </div>
           <p style="font-size:15px;line-height:1.7;color:var(--muted);margin:0;max-width:36ch">
             No noise, just the moment. One email when there is something worth opening, and nothing in between.
           </p>
