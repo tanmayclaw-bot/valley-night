@@ -26,13 +26,16 @@
     background-position: center bottom;
     background-size: 100% auto;
   }
-  /* Phones held upright: the artwork is 2:1, so at full width it would only be a
-     thin strip. Match the source: keep the whole scene across the full width and
-     stretch the height just enough for the band to fill the bottom of the screen. */
+  /* Phones held upright: match the reference. The scene is zoomed to 130% so the
+     cabin sits on the right edge, the band fills the bottom 45% of the screen,
+     and the empty upper sky fades out so the band reads as starting just above
+     the mountain line. The fade is the same colour as the sky, so no edge shows. */
   @media (max-aspect-ratio: 1/1) {
-    .art {
-      background-size: 100% 45vh;
-      background-position: center bottom;
+    .art, .scene {
+      background-size: 130% 45vh;
+      background-position: 92% bottom;
+      -webkit-mask-image: linear-gradient(to top, #000 0, #000 31%, transparent 46%);
+      mask-image: linear-gradient(to top, #000 0, #000 31%, transparent 46%);
     }
   }
   /* The live layer: stars, fireflies, lake glints, chimney smoke, birds, ripples
