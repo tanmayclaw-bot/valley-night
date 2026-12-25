@@ -236,8 +236,8 @@
     var half = MOON.cells / 2;
     // the moon's light: the same soft additive falloff the fireflies use,
     // in moonlight rather than lamplight, so it blooms instead of banding
-    var gr = MOON.glow * NX;
-    var mg = ctx.createRadialGradient(bx, by, MOON.r * NX * 0.55, bx, by, gr);
+    var gr = (MOON.glow / 6) * NX;
+    var mg = ctx.createRadialGradient(bx, by, (MOON.r / 6) * NX * 0.55, bx, by, gr);
     mg.addColorStop(0, 'rgba(' + GLOW_RGB + ',0.48)');
     mg.addColorStop(0.25, 'rgba(' + GLOW_RGB + ',0.34)');
     mg.addColorStop(0.48, 'rgba(' + GLOW_RGB + ',0.26)');
