@@ -27,8 +27,10 @@
   .art {
     position: fixed;
     inset: 0;
+    /* sized once against the SMALL viewport and anchored to the top, so the
+       toolbar collapsing can never resize, move or re-crop it */
     height: 100vh;
-    height: 100lvh; /* large viewport: the URL bar collapsing does not resize or move it */
+    height: 100svh;
     bottom: auto;
     background-color: #020934;
     background-image: url("valley-night.webp");
@@ -43,10 +45,12 @@
   @media (max-aspect-ratio: 1/1) {
     .art, .scene {
       background-size: 130% 45vh;
-      background-size: 130% 45lvh;
+      background-size: 130% 45svh;
       background-position: 92% bottom;
-      -webkit-mask-image: linear-gradient(to top, #000 0, #000 31%, transparent 46%);
-      mask-image: linear-gradient(to top, #000 0, #000 31%, transparent 46%);
+      /* fades in at the mountain line and out into the page navy at the bottom
+         edge, so the artwork meets the page colour instead of a hard line */
+      -webkit-mask-image: linear-gradient(to top, transparent 0, #000 56px, #000 31%, transparent 46%);
+      mask-image: linear-gradient(to top, transparent 0, #000 56px, #000 31%, transparent 46%);
     }
   }
   /* The live layer: stars, fireflies, lake glints, chimney smoke, birds, ripples
@@ -56,7 +60,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    height: 100lvh;
+    height: 100svh;
     bottom: auto;
     pointer-events: none;
   }
@@ -83,6 +87,7 @@
   }
   .dim {
     position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    height: 100vh; height: 100svh; bottom: auto;
     background:
       linear-gradient(to bottom, rgba(2,9,52,0.44) 0%, rgba(2,9,52,0.60) 40%, rgba(2,9,52,0.80) 72%, rgba(2,9,52,0.90) 100%);
     opacity: 0;
@@ -135,11 +140,7 @@
   .hero {
     position: relative;
     min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start;
-    padding-top: clamp(84px, 19vh, 192px); padding-bottom: 8vh;
-  }
-  .kicker {
-    font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase;
-    color: var(--muted); margin: 0 0 22px;
+    padding-top: clamp(84px, 19svh, 192px); padding-bottom: 8svh;
   }
   .hero-inner { max-width: min(42vw, 470px); }
   @media (max-width: 900px) { .hero-inner { max-width: 100%; } }
@@ -157,9 +158,18 @@
   }
   blockquote.quote cite::before { content: ''; display: inline-block; width: 26px; height: 1px; background: var(--hair-strong); vertical-align: middle; margin-right: 12px; }
   .scrollcue {
-    display: flex; align-items: center; justify-content: flex-end; gap: 10px;
-    text-shadow: 0 0 2px rgba(2,9,52,0.95), 0 0 9px rgba(2,9,52,0.9), 0 1px 18px rgba(2,9,52,0.85); margin-top: clamp(18px, 3vh, 34px);
+    position: relative; width: max-content;
+    display: flex; align-items: center; gap: 10px;
+    text-shadow: 0 0 2px rgba(2,9,52,0.95), 0 0 9px rgba(2,9,52,0.9), 0 1px 18px rgba(2,9,52,0.85);
+    margin-top: clamp(18px, 3svh, 34px);
     font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
+  }
+  /* a soft patch of the page's own night haze behind the label: it has no edge
+     of its own, it just deepens the artwork where the words sit */
+  .scrollcue::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    left: -84px; right: -56px; top: -40px; bottom: -40px;
+    background: radial-gradient(closest-side, rgba(2,9,52,0.92) 0%, rgba(2,9,52,0.82) 42%, rgba(2,9,52,0.36) 72%, rgba(2,9,52,0) 100%);
   }
   .scrollcue i { display: block; width: 1px; height: 22px; background: linear-gradient(to bottom, var(--hair-strong), transparent); }
 
@@ -288,13 +298,12 @@
 
     <section class="hero wrap">
       <div class="hero-inner">
-        <p class="kicker">Something is taking shape</p>
         <blockquote class="quote">
           <p>&ldquo;Take a simple idea and take it seriously.&rdquo;</p>
           <cite>Charlie Munger</cite>
         </blockquote>
-        <div class="scrollcue"><i></i>Scroll</div>
       </div>
+      <div class="scrollcue"><i></i>Scroll</div>
     </section>
 
     <section class="band wrap" id="building">
@@ -805,8 +814,10 @@
   }
 
   function onResize() {
+    /* width only: a toolbar collapse changes the height and must never
+       re-layout, re-seed or re-render the scene */
     var b = art.getBoundingClientRect();
-    if (Math.abs(b.width - lastW) < 2 && Math.abs(b.height - lastH) < 140) return;
+    if (Math.abs(b.width - lastW) < 2) return;
     layout(); if (reduced.matches) draw(0);
   }
   window.addEventListener('resize', onResize);
