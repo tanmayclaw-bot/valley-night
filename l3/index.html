@@ -118,12 +118,6 @@
     min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start;
     padding-top: clamp(88px, 21vh, 208px); padding-bottom: 8vh;
   }
-  .hero::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 46% 62% at 16% 34%,
-      rgba(2,9,52,0.66) 0%, rgba(2,9,52,0.42) 45%, rgba(2,9,52,0.12) 72%, rgba(2,9,52,0) 86%);
-  }
-  .hero > * { position: relative; }
   .kicker {
     font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase;
     color: var(--muted); margin: 0 0 22px;
@@ -138,6 +132,7 @@
     text-shadow: 0 2px 30px rgba(2,9,52,0.55);
   }
   blockquote.quote cite {
+    display: block; text-align: right;
     font-style: normal; font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
     color: var(--muted);
   }
