@@ -82,9 +82,8 @@
   html, body { height: auto; }
   body {
     /* off the fixed path: the background lives in a sticky pane inside a
-       document-height wrapper, so it is positioned by the scrollport instead
-       of the fixed-to-ICB path Chrome animates with the URL bar. The body
-       must not be its own scroll container, or sticky would pin against it. */
+       document-height wrapper, positioned by the scrollport. The body must
+       not be its own scroll container, or sticky would pin against it. */
     position: relative;
     overflow: visible;
     touch-action: pan-y;
@@ -109,9 +108,6 @@
       linear-gradient(to bottom, rgba(2,9,52,0.44) 0%, rgba(2,9,52,0.60) 40%, rgba(2,9,52,0.80) 72%, rgba(2,9,52,0.90) 100%);
     opacity: 0;
   }
-  /* the wrapper spans the document but takes no space in it; the pane inside
-     pins to the scrollport top for the whole page, which is what position:fixed
-     was doing, and the three layers stack inside it. */
   .bgwrap { position: absolute; top: 0; left: 0; right: 0; height: 100%; z-index: 0; pointer-events: none; }
   .bgpane { position: sticky; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; }
   .content { position: relative; z-index: 3; }
@@ -120,14 +116,22 @@
   /* fixed brand */
   .topbar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+    /* header-layer-and-scrim: promoted so the bar and its scrim are moved by the
+       compositor in the same frame as the content beneath, instead of being
+       repainted a frame late during a fast flick */
+    will-change: transform;
+    transform: translateZ(0);
     display: flex; align-items: center; justify-content: space-between;
     padding: clamp(14px, 2.2vw, 24px) clamp(20px, 5.4vw, 64px) clamp(28px, 3.6vw, 38px);
     pointer-events: none;
     background: none;
   }
   .topbar::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(2,9,52,0.99) 0%, rgba(2,9,52,0.985) 58%, rgba(2,9,52,0.72) 84%, rgba(2,9,52,0) 100%);
+    content: ''; position: absolute; inset: 0 0 -20px 0; z-index: -1; pointer-events: none;
+    /* solid for the header's full height, then fading out 20px below it: content
+       passing under the bar is not legible at all, and the fade lands where the
+       content is no longer under the bar, so there is no hard edge */
+    background: linear-gradient(to bottom, rgba(2,9,52,1) 0%, rgba(2,9,52,1) 80%, rgba(2,9,52,0.72) 91%, rgba(2,9,52,0) 100%);
     opacity: 0; transition: opacity .35s ease;
   }
   .topbar.scrolled::before { opacity: 1; }
