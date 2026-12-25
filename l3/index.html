@@ -396,7 +396,7 @@
     <footer class="band wrap">
       <div class="foot">
         <a class="mark" href="#top" aria-label="conic, back to top"><svg class="mark-glyph" viewBox="0 0 425.2 733" aria-hidden="true" focusable="false"><path d="M 422.2 0.0 L 0.0 364.0 L 421.7 733.0 L 422.6 728.0 L 245.3 364.0 L 367.0 124.0 L 425.2 3.0 Z"/></svg><span class="wm-txt">conic</span></a>
-        <span>A Momentum For Change venture &middot; &copy; 2026</span>
+        <span>A Momentum For Change Venture &middot; &copy; <span id="yr">2026</span></span>
       </div>
     </footer>
 
@@ -966,6 +966,10 @@
       smoothTo(t.y, t.el);
     });
   });
+
+  /* ---- footer year: reads the visitor's own clock, 2026 stays in the HTML as the fallback ---- */
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = String(new Date().getFullYear());
 
   /* ---- countdown ---- */
   (function () {
