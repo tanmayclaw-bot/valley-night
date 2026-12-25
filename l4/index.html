@@ -291,17 +291,9 @@
   .note.err { color: #ffb4a8; }
   .honeypot { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
 
-  /* the Connect section carries its own backing: the artwork softens and darkens behind it,
-     feathered top and bottom so it reads as the page settling rather than a panel dropped on it */
-  #connect { isolation: isolate; }
-  #connect > * { position: relative; z-index: 1; }
-  #connect::before {
-    content: ''; position: absolute; top: -10px; bottom: -10px; left: 50%; width: 100vw; margin-left: -50vw;
-    z-index: 0; pointer-events: none;
-    background: rgba(3, 8, 34, 0.66);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
-  }
+  /* the Connect section carries its own backing: a plain translucent tint on the section
+     itself, so nothing can ever paint over the text (no blur, no mask, no stacking tricks) */
+  #connect { background: rgba(3, 8, 34, 0.66); }
 
   /* countdown: hidden until a target date is set, so the page ships without inventing one */
   .countdown {
@@ -324,17 +316,8 @@
   }
   .cd-clock i:last-child { margin-right: 0; }
 
-  /* the footer carries the same backing, feathered at the top and running to the page's end,
-     so the last line of text is not sitting on raw artwork either */
-  footer.band { isolation: isolate; }
-  footer.band > * { position: relative; z-index: 1; }
-  footer.band::before {
-    content: ''; position: absolute; top: -10px; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw;
-    z-index: 0; pointer-events: none;
-    background: rgba(3, 8, 34, 0.66);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 100%);
-  }
+  /* the footer carries the same tint so the last line is not on raw artwork */
+  footer.band { background: rgba(3, 8, 34, 0.66); }
 
   /* footer */
   footer.band { padding-top: 60px; padding-bottom: 70px; }
