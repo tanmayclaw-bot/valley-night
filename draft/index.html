@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020934">
-<title>Valley night - moon position draft</title>
+<title>Valley night - previous moon position</title>
 <style>
   html, body { height: 100%; margin: 0; }
   body {
@@ -73,7 +73,7 @@
 
   // The moon: a painted-in sprite on the artwork's own pixel grid, with a
   // stepped glow rather than a smooth blur, so it reads as light in this sky.
-  var MOON = { x: 871, y: 312, r: 63, glow: 132, cells: 21 };
+  var MOON = { x: 702, y: 340, r: 63, glow: 132, cells: 21 };
       var moonImg = new Image();
   moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAADGElEQVR4nH2UTWsbVxSGn3PlBOyZkeXQZOGRs5BkQ5fBFMex6Q9pV/kXJZA2CfR3tLRQ+ksK3dRpSxeWR6agj1KZpFJm5EDiuW8XI4002MmBu7h37nnmPR/3wEfs0cMnSnpS0vNKksWSjg6/0cf87KbDo4Nn+u6nrwGPA1ANmHPM46khPI+/eMEvvz6/xqgcHB8+1fc/vqgACiArZzloDeEx83jV2Ou4CqfcPPrsuX74+QngQbfKC1mWAW4JpYb3HudA8tTrId5ydlu37Bo0Ob8Ufn3FubDhcMjm5la5D6N1wMjSy0K/RFgPwGC3VSh2AJ8fPLsGHAz6YCKOm9WEyUAQhkGhygwTmDzHD4sCGkCvJ4mrlfxBls2QRL0ekaYzACaTCWZWKtzZiTk5+ZN2u0UUBcjBbsvMHR8+lfeLghhgpGlGGAZE0RIYhhsAXFy8QjLMDEmYifPe32AeU87RwVey7vk7Ob9WhpKms9JhYUEQMBoNAMfF+DUAd+/dQfI0mzEvT/6is3ufMKyDgXNypfObNxndbrcCjKJ1RqMR4MrQF7nf2dlGzsAcAkxFR5TERSj7+w+YTqfLwhjlT8bjMVjO3XufYAaY8ftvfxTf7TaqvcdM2FnvSqaiEbKsaJPpdMLmZmNFbcBgMMCsRi4wcu43m+R2heFIp5dEUTAX4VljHtKgP6TR2CrlLdRKQhJxHJOmM5y7YiOsI4PL9N28Q8IyGm8et9uqmWE0m00mkwngS4XN5jaNRmOey2Kdnv2DySEvvM8Jw4BFCSSx17ptxbyYv2MzI4oCxuNXGI5+f7js23SCuZz9B5+SpilZNiOKwnnRBJbjXFEiB/D4y2+RIN7eRoAz+Hc8ptHYKnWfJmNQDQmiesBk8pqKaY12u8jl8u2fSWaiPxjQaNwpC5TLY+aYzR/BdPofcRxXgRi4t3RaG1UoQJJ4YUaZJDOy9C2QL53xhGG4wnsPODrtG6bUwrqJl7McyWE4sNWZML9uOZSPxuh0rMK5cfIDnPZyGQ5HFYDl8zw79truRv8PQlctSbwWtzsfAK3a/yLvfvFp1VhQAAAAAElFTkSuQmCC';
   var GLOW_RGB = '190,198,255';
