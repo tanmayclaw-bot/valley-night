@@ -73,12 +73,10 @@
 
   // The moon: a painted-in sprite on the artwork's own pixel grid, with a
   // stepped glow rather than a smooth blur, so it reads as light in this sky.
-  var MOON = { x: 702, y: 340, r: 60, glow: 132, cells: 20 };
-  var GLOW_RINGS = [0.32, 0.21, 0.135, 0.085, 0.05, 0.025];  // discrete steps, two cells each
-  var RING_CELLS = 2;
-  var moonImg = new Image();
-  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAt0lEQVR42mNgoBfQ0kv4r6QWAscNddv+Hzv0Co7JNgiEkQ168vAXHBM0GGSYmJQbTpchG0bQUHIMA+FfP/5jNxRkGLqBuLwKMwgZE3QdsoG4XIaMQWJ4XYfPu+iGYbgSn3eJcR1WA4n1Li7D8BqIz7vXLn0CY6q5EGYgNkNxGogrucA04jIUZ3YjJ/xQkg0IUC1CsLkSl5dxeRXDdeiG4oplbAbiNAzdUGK8TdAw9DDFl1voVtIDAGP3YxW/+/pvAAAAAElFTkSuQmCC';
-  var GLOW_RGB = '132,138,215';
+  var MOON = { x: 702, y: 340, r: 63, glow: 132, cells: 21 };
+      var moonImg = new Image();
+  moonImg.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAADL0lEQVR4nIWU324bRRTGf2fWAaVeO05FexE7vUgb7qsSpWkKbwAPADfwAoUWIaGKQNOK56ClEvAE3FUEEEEoUsMfcUFiR6heO6mjIrvr9IJ45+Ni7bWdhPaTRtqZ3fPbb845M/AcXbl8U9WaVK15VauDIS0vfabnxdlJi8uLt/TFV58CHgegAOhzzOMJEJ733r7N+i+rxxhjC1eXVnT3/u0xQApkZC0B5RAeM49XwKsX3Bgnm1xZWNWX39wEPGgi+6Db7QJuCCXAe49zIHmKxRBvCfNzE3YMWt15JvzkSHCqRqPB1NR0Ng8Lk4DRjZ+l/iXCYh4M5udSxw7gjcVbx4BRVAcT5XJlPGEyEIRhPnVlhglMntcvrypzWqtJojeSP+h2D5BEsVggjg8AaLfbmFnmcHa2zObmH5w/P0ehkEcO5ufM3NWlFXk/KIgBRhx3CcM8hcIQGIanANjff4JkmBmSMBM7tb/BPKaE5cWPZVs7/8r5XLaVOD7IAgbK5/M0mxHg2G/9A8CZs6eRPJVKmV83/+TC/DnCsAgGzsllwU+fdtna2hoDFgqTNJtNwGVbH+R+dnYGOQNzCDClHZERB1u5dOkinU5nWBgj+0mr1QJLOHP2FcwAM357+Hv63l5CwSEfvv8A2671ZEobodtN26TTaTM1VRpxmyeKIswCEoGRcK5SIbEehuPGtQd4EwEGBjn6W4rqDUql6czewK0kJFEul4njA5zrcSosIoMb174H9zIEjr3mWtqg3g1ayksyoqhBqVSk04kBqFRmRqqfJ44P2K494ut7e3j1wDzNvZ8B3x+wsfG5pfdF/xybGYVCnlbrCYajXm8M+zZuYy7h/t1HJNZj9/GP7O7+lMFSmy574t137iBBeWYGAc7gcatFqTSdhfxVbbG68hCH2G2uI0DmGdXGxh3r1zZVdVsyE/UoolQ6nRUokcfM8dH1NbwlNBs/YO4QlOOojkEBqlUvzGDQp2Zc/+BbsAly1iOK1sENetidCDwGBXjrzTU5wGOYeZCo731HgPr5C46GjAFPhA702sInfb8B2CEuu2OHeTwKeyF0VAsLK9m5/T/QqP4DygaRjDXJrhYAAAAASUVORK5CYII=';
+  var GLOW_RGB = '190,198,255';
 
   // Everything below is placed in artwork coordinates, the same regions the
   // source scene uses: sky for stars, cabin for the window glow, lake for the
@@ -230,29 +228,25 @@
     }
     ctx.globalAlpha = 1;
 
-    // the moon: a painted sprite on the artwork's own 6 px grid, with a glow
-    // stepped in whole artwork cells, so the light reads as part of this sky
-    // instead of a halo stuck on top of it
+    // the moon: lifted whole from his reference, one sprite pixel per artwork
+    // cell, so its blocks are exactly the sky's blocks
     var mo3 = off(-3);
     var mp = G(MOON); mp.x += mo3.x; mp.y += mo3.y;
     var bx = Math.round(mp.x), by = Math.round(mp.y);
     var half = MOON.cells / 2;
-    var rCell = MOON.r / 6, gCell = MOON.glow / 6;
-    var gc = Math.ceil(gCell) + 1;
-    ctx.fillStyle = 'rgb(' + GLOW_RGB + ')';
+    // the moon's light: the same soft additive falloff the fireflies use,
+    // in moonlight rather than lamplight, so it blooms instead of banding
+    var gr = MOON.glow * NX;
+    var mg = ctx.createRadialGradient(bx, by, MOON.r * NX * 0.55, bx, by, gr);
+    mg.addColorStop(0, 'rgba(' + GLOW_RGB + ',0.48)');
+    mg.addColorStop(0.25, 'rgba(' + GLOW_RGB + ',0.34)');
+    mg.addColorStop(0.48, 'rgba(' + GLOW_RGB + ',0.26)');
+    mg.addColorStop(0.70, 'rgba(' + GLOW_RGB + ',0.11)');
+    mg.addColorStop(0.88, 'rgba(' + GLOW_RGB + ',0.035)');
+    mg.addColorStop(1, 'rgba(' + GLOW_RGB + ',0)');
     ctx.globalCompositeOperation = 'lighter';
-    for (var ky = -gc; ky < gc; ky++) {
-      for (var kx = -gc; kx < gc; kx++) {
-        var dc = Math.sqrt((kx + 0.5) * (kx + 0.5) + (ky + 0.5) * (ky + 0.5));
-        if (dc < rCell || dc > gCell) continue;
-        // discrete rings, not a ramp: each step is three artwork cells wide, so
-        // the halo reads as blocky bands of light that fade out ring by ring
-        var ring = Math.floor((dc - rCell) / RING_CELLS);
-        if (ring >= GLOW_RINGS.length) continue;
-        ctx.globalAlpha = GLOW_RINGS[ring];
-        ctx.fillRect(bx + kx * NX, by + ky * NY, NX, NY);
-      }
-    }
+    ctx.fillStyle = mg;
+    ctx.fillRect(bx - gr, by - gr, 2 * gr, 2 * gr);
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
     ctx.imageSmoothingEnabled = false;
